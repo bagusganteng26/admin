@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 font-sans">
+
+    <div class="backdrop-blur-lg bg-white/20 shadow-xl rounded-2xl p-8 max-w-md w-full space-y-6 border border-white/30">
+        <h2 class="text-center text-3xl font-extrabold text-white drop-shadow-lg">Daftar Akun</h2>
+        <p class="text-center text-sm text-white/80">Buat akun baru untuk mulai menggunakan layanan</p>
+
+        <form id="registerForm" class="space-y-5">
+            <!-- Nama -->
+            <div>
+                <label for="register-name" class="block text-white text-sm mb-1">Nama Lengkap</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-3 flex items-center text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9 9 0 1118.364 4.636M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </span>
+                    <input id="register-name" name="name" type="text" required
+                        class="pl-10 pr-4 py-2 w-full rounded-lg border border-white/30 bg-white/20 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-green-400 transition-all"
+                        placeholder="Nama Lengkap">
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label for="register-email" class="block text-white text-sm mb-1">Email</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-3 flex items-center text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12H8m8 0l-4-4m4 4l-4 4m0-4H8" />
+                        </svg>
+                    </span>
+                    <input id="register-email" name="email" type="email" required
+                        class="pl-10 pr-4 py-2 w-full rounded-lg border border-white/30 bg-white/20 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-green-400 transition-all"
+                        placeholder="Alamat Email">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="register-password" class="block text-white text-sm mb-1">Kata Sandi</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-3 flex items-center text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m0-8v2m0 4v2m0-8v2m6 8a9 9 0 11-12 0 9 9 0 0112 0z" />
+                        </svg>
+                    </span>
+                    <input id="register-password" name="password" type="password" required
+                        class="pl-10 pr-4 py-2 w-full rounded-lg border border-white/30 bg-white/20 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-green-400 transition-all"
+                        placeholder="Kata Sandi">
+                </div>
+            </div>
+
+            <!-- Konfirmasi Password -->
+            <div>
+                <label for="register-confirm-password" class="block text-white text-sm mb-1">Konfirmasi Kata Sandi</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-3 flex items-center text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </span>
+                    <input id="register-confirm-password" name="confirm-password" type="password" required
+                        class="pl-10 pr-4 py-2 w-full rounded-lg border border-white/30 bg-white/20 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-green-400 transition-all"
+                        placeholder="Konfirmasi Kata Sandi">
+                </div>
+            </div>
+
+            <!-- Tombol -->
+            <button type="submit"
+                class="w-full py-2 px-4 rounded-lg bg-green-500 hover:bg-green-600 text-white font-semibold shadow-lg hover:shadow-green-500/50 transition duration-200">
+                Daftar
+            </button>
+
+            <!-- Link -->
+            <p class="text-center text-sm text-white/80">
+                Sudah punya akun?
+                <a href="login.html" class="font-medium text-green-300 hover:text-green-200 transition">
+                    Masuk di sini
+                </a>
+            </p>
+        </form>
+    </div>
+
+    <script src="../assets/script.js"></script>
+</body>
+</html>

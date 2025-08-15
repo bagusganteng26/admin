@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard - Modern</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    /* Custom animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 560ms cubic-bezier(.2,.9,.2,1) both; }
+    .animate-stagger { animation: fadeUp 560ms cubic-bezier(.2,.9,.2,1) both; animation-delay: 80ms; }
+
+    /* subtle glass look for header */
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      backdrop-filter: blur(6px);
+    }
+
+    /* table mobile: label cells */
+    @media (max-width: 1024px) {
+      .table-responsive thead { display: none; }
+      .table-responsive tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+      .table-responsive td { display: block; text-align: left; }
+      .table-responsive td[data-label]:before {
+        content: attr(data-label) " : ";
+        font-weight: 600;
+        display: inline-block;
+        width: max-content;
+        margin-right: 6px;
+        color: #6b7280;
+      }
+    }
+
+    /* sidebar overlay on mobile */
+    .overlay {
+      backdrop-filter: blur(2px);
+      background: rgba(0,0,0,0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200 font-sans text-slate-800">
+
+  <div id="app" class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 max-w-[18rem] transform -translate-x-full md:translate-x-0 md:relative transition-transform duration-300 ease-in-out">
+      <div class="h-full flex flex-col glass shadow-xl rounded-r-2xl overflow-hidden border-r border-white/10">
+        <div class="px-6 py-5 flex items-center gap-3">
+          <div class="h-11 w-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-lg font-bold shadow-md">A</div>
+          <div>
+            <h3 class="text-lg font-semibold">AdminPanel</h3>
+            <p class="text-xs text-slate-400">Dashboard & manajemen</p>
+          </div>
+        </div>
+
+        <nav class="px-3 py-4 space-y-1 flex-1 overflow-auto">
+          <a href="#dashboard" class="group flex items-center gap-3 px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md transform transition hover:scale-[1.01]">
+            <i class="fas fa-home w-5"></i>
+            <span class="font-medium">Dashboard</span>
+          </a>
+
+          <a href="#users" class="group flex items-center gap-3 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+            <i class="fas fa-users w-5 text-slate-500"></i>
+            <span>Pengguna</span>
+          </a>
+
+          <a href="#products" class="group flex items-center gap-3 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+            <i class="fas fa-box w-5 text-slate-500"></i>
+            <span>Produk</span>
+          </a>
+
+          <a href="#orders" class="group flex items-center gap-3 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+            <i class="fas fa-shopping-cart w-5 text-slate-500"></i>
+            <span>Pesanan</span>
+          </a>
+
+          <a href="#reports" class="group flex items-center gap-3 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+            <i class="fas fa-chart-bar w-5 text-slate-500"></i>
+            <span>Laporan</span>
+          </a>
+
+          <a href="#settings" class="group flex items-center gap-3 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+            <i class="fas fa-cog w-5 text-slate-500"></i>
+            <span>Pengaturan</span>
+          </a>
+        </nav>
+
+        <div class="px-4 py-4 border-t border-slate-100/40">
+          <a href="login.html" id="logout-sm" class="w-full flex items-center gap-3 justify-center py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Keluar</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- overlay untuk mobile saat sidebar terbuka -->
+    <div id="sidebar-overlay" class="fixed inset-0 z-20 hidden md:hidden"></div>
+
+    <!-- MAIN -->
+    <div class="flex-1 flex flex-col md:pl-0">
+      <!-- topbar -->
+      <header class="glass sticky top-0 z-10 backdrop-blur-md border-b border-slate-100/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-3">
+              <button id="btn-toggle" class="md:hidden p-2 rounded-md hover:bg-slate-100 transition" aria-label="Toggle sidebar">
+                <i class="fas fa-bars text-slate-700"></i>
+              </button>
+
+              <div class="relative">
+                <span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+                  <i class="fas fa-search"></i>
+                </span>
+                <input type="text" placeholder="Cari..." class="pl-10 pr-4 py-[6px] w-44 sm:w-64 rounded-lg bg-slate-50 border border-transparent focus:border-blue-300 focus:ring-0 transition"/>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <button class="relative p-2 rounded-md hover:bg-slate-100 transition">
+                <i class="fas fa-bell text-slate-600"></i>
+                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1.5">3</span>
+              </button>
+
+              <div class="relative" id="profile">
+                <button id="profileBtn" class="flex items-center gap-2 rounded-full px-2 py-1 hover:bg-slate-100 transition">
+                  <div class="h-9 w-9 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center">A</div>
+                  <div class="hidden md:block text-left">
+                    <div class="text-sm font-medium">Admin</div>
+                    <div class="text-xs text-slate-400">Administrator</div>
+                  </div>
+                  <i class="fas fa-chevron-down text-slate-400"></i>
+                </button>
+
+                <div id="profileMenu" class="hidden origin-top-right absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg ring-1 ring-black ring-opacity-5 py-1">
+                  <a href="#profile" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Profil</a>
+                  <a href="#settings" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Pengaturan</a>
+                  <a href="login.html" id="logout" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-slate-50">Keluar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- konten -->
+      <main class="flex-1 overflow-auto py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- hero / title -->
+          <div class="mb-6 animate-fade-up">
+            <h1 class="text-2xl md:text-3xl font-semibold">Dashboard</h1>
+            <p class="text-sm text-slate-500 mt-1">Ringkasan performa & aktivitas terbaru.</p>
+          </div>
+
+          <!-- stats -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition transform hover:-translate-y-1 animate-fade-up">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-400">Total Pengguna</p>
+                  <p class="text-2xl font-bold mt-1">12,345</p>
+                </div>
+                <div class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+                  <i class="fas fa-users"></i>
+                </div>
+              </div>
+              <div class="mt-3 text-sm text-slate-500">
+                <span class="text-green-500 font-medium"><i class="fas fa-arrow-up mr-1"></i>16%</span>
+                <span class="ml-2">dari bulan lalu</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition transform hover:-translate-y-1 animate-fade-up">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-400">Pesanan Baru</p>
+                  <p class="text-2xl font-bold mt-1">453</p>
+                </div>
+                <div class="h-12 w-12 rounded-lg bg-red-50 flex items-center justify-center text-red-600">
+                  <i class="fas fa-shopping-cart"></i>
+                </div>
+              </div>
+              <div class="mt-3 text-sm text-slate-500">
+                <span class="text-green-500 font-medium"><i class="fas fa-arrow-up mr-1"></i>8%</span>
+                <span class="ml-2">dari bulan lalu</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition transform hover:-translate-y-1 animate-fade-up">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-400">Total Penjualan</p>
+                  <p class="text-2xl font-bold mt-1">Rp230,5Jt</p>
+                </div>
+                <div class="h-12 w-12 rounded-lg bg-green-50 flex items-center justify-center text-green-600">
+                  <i class="fas fa-dollar-sign"></i>
+                </div>
+              </div>
+              <div class="mt-3 text-sm text-slate-500">
+                <span class="text-green-500 font-medium"><i class="fas fa-arrow-up mr-1"></i>12%</span>
+                <span class="ml-2">dari bulan lalu</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition transform hover:-translate-y-1 animate-fade-up">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-400">Produk Terjual</p>
+                  <p class="text-2xl font-bold mt-1">6,321</p>
+                </div>
+                <div class="h-12 w-12 rounded-lg bg-purple-50 flex items-center justify-center text-purple-600">
+                  <i class="fas fa-box"></i>
+                </div>
+              </div>
+              <div class="mt-3 text-sm text-slate-500">
+                <span class="text-red-500 font-medium"><i class="fas fa-arrow-down mr-1"></i>3%</span>
+                <span class="ml-2">dari bulan lalu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- content layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- orders (wide) -->
+            <section class="lg:col-span-2 bg-white rounded-2xl shadow-sm overflow-hidden animate-fade-up">
+              <div class="px-6 py-4 border-b border-slate-100">
+                <h3 class="font-medium text-lg">Pesanan Terbaru</h3>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="min-w-full table-auto table-responsive">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th class="text-left px-6 py-3 text-xs font-medium text-slate-500 uppercase">ID</th>
+                      <th class="text-left px-6 py-3 text-xs font-medium text-slate-500 uppercase">Pelanggan</th>
+                      <th class="text-left px-6 py-3 text-xs font-medium text-slate-500 uppercase">Produk</th>
+                      <th class="text-left px-6 py-3 text-xs font-medium text-slate-500 uppercase">Total</th>
+                      <th class="text-left px-6 py-3 text-xs font-medium text-slate-500 uppercase">Status</th>
+                    </tr>
+                  </thead>
+
+                  <tbody class="bg-white divide-y divide-slate-100">
+                    <!-- row -->
+                    <tr class="hover:bg-slate-50 transition">
+                      <td class="px-6 py-4 text-sm font-medium" data-label="ID">#ORD-001</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Pelanggan">John Doe</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Produk">Laptop Gaming</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Total">Rp12.500.000</td>
+                      <td class="px-6 py-4 text-sm" data-label="Status"><span class="px-2 py-1 rounded-full bg-green-100 text-green-800 text-xs">Selesai</span></td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50 transition">
+                      <td class="px-6 py-4 text-sm font-medium" data-label="ID">#ORD-002</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Pelanggan">Jane Smith</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Produk">Smartphone</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Total">Rp8.999.000</td>
+                      <td class="px-6 py-4 text-sm" data-label="Status"><span class="px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 text-xs">Proses</span></td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50 transition">
+                      <td class="px-6 py-4 text-sm font-medium" data-label="ID">#ORD-003</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Pelanggan">Robert Johnson</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Produk">Headphone Bluetooth</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Total">Rp1.200.000</td>
+                      <td class="px-6 py-4 text-sm" data-label="Status"><span class="px-2 py-1 rounded-full bg-blue-100 text-blue-800 text-xs">Dikirim</span></td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50 transition">
+                      <td class="px-6 py-4 text-sm font-medium" data-label="ID">#ORD-004</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Pelanggan">Michael Brown</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Produk">Monitor 27"</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Total">Rp3.500.000</td>
+                      <td class="px-6 py-4 text-sm" data-label="Status"><span class="px-2 py-1 rounded-full bg-red-100 text-red-800 text-xs">Dibatalkan</span></td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50 transition">
+                      <td class="px-6 py-4 text-sm font-medium" data-label="ID">#ORD-005</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Pelanggan">Emily Davis</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Produk">Keyboard Mechanical</td>
+                      <td class="px-6 py-4 text-sm text-slate-600" data-label="Total">Rp950.000</td>
+                      <td class="px-6 py-4 text-sm" data-label="Status"><span class="px-2 py-1 rounded-full bg-green-100 text-green-800 text-xs">Selesai</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="px-6 py-4 border-t border-slate-100 text-right">
+                <a href="#" class="text-sm font-medium text-blue-600 hover:underline">Lihat semua pesanan</a>
+              </div>
+            </section>
+
+            <!-- profile card -->
+            <aside class="bg-white rounded-2xl shadow-sm p-6 animate-fade-up">
+              <div class="flex flex-col items-center">
+                <div class="relative">
+                  <div class="h-24 w-24 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-3xl font-semibold">A</div>
+                  <button class="absolute -bottom-1 -right-1 bg-white rounded-full p-2 border border-slate-100 shadow text-slate-600">
+                    <i class="fas fa-camera"></i>
+                  </button>
+                </div>
+
+                <div class="mt-4 text-center">
+                  <h4 class="font-semibold">Admin User</h4>
+                  <p class="text-sm text-slate-400">admin@example.com</p>
+                </div>
+
+                <div class="mt-6 w-full space-y-3">
+                  <div>
+                    <p class="text-xs text-slate-400">Jabatan</p>
+                    <p class="font-medium">Administrator</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Bergabung Sejak</p>
+                    <p class="font-medium">15 Mei 2025</p>
+                  </div>
+
+                  <button class="w-full mt-2 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:opacity-95 transition">
+                    Edit Profil
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    // Sidebar toggle for mobile
+    const btnToggle = document.getElementById('btn-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('overlay');
+      // close on overlay click
+      overlay.addEventListener('click', closeSidebar, { once: true });
+    }
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('overlay');
+    }
+    btnToggle.addEventListener('click', () => {
+      if (sidebar.classList.contains('-translate-x-full')) openSidebar();
+      else closeSidebar();
+    });
+
+    // profile dropdown
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileMenu.classList.toggle('hidden');
+    });
+    // close dropdown when click outside
+    document.addEventListener('click', (e) => {
+      if (!profileMenu.classList.contains('hidden')) profileMenu.classList.add('hidden');
+    });
+
+    // small entrance animations: add slight stagger
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.animate-fade-up').forEach((el, i) => {
+        el.style.animationDelay = `${i * 80}ms`;
+      });
+    });
+
+    // keyboard accessibility: Esc to close menus
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!profileMenu.classList.contains('hidden')) profileMenu.classList.add('hidden');
+        if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768) closeSidebar();
+      }
+    });
+
+     const logoutButton = document.getElementById('logout-button');
+    if (logoutButton) {
+        logoutButton.addEventListener('click', function() {
+            if (isLocalStorageAvailable()) {
+                localStorage.removeItem('currentUser');
+            }
+            window.location.href = '/pages/login.html';
+        });
+    }
+  </script>
+</body>
+</html>

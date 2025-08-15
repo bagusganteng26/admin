@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdminPanel - Kelola Bisnis Anda dengan Mudah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out',
+                        'fade-in-down': 'fadeInDown 1s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeInDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-purple-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-lg fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg h-10 w-10 flex items-center justify-center">
+                        <span class="text-xl font-bold text-white">A</span>
+                    </div>
+                    <h2 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AdminPanel</h2>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition duration-300">Beranda</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-600 transition duration-300">Fitur</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-blue-600 transition duration-300">Harga</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition duration-300">Kontak</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="text-blue-600 hover:text-blue-800 font-medium transition duration-300">Masuk</a>
+                    <a href="register.html" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 transition duration-300 transform hover:scale-105">Daftar</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div class="md:hidden mt-4 pb-4 hidden" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition duration-300">Beranda</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-600 transition duration-300">Fitur</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-blue-600 transition duration-300">Harga</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition duration-300">Kontak</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 px-6">
+        <div class="container mx-auto text-center">
+            <div class="animate-fade-in-down">
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-800 mb-6 leading-tight">
+                    Kelola Bisnis Anda<br>
+                    <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">dengan Mudah</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Platform admin dashboard yang powerful dan intuitif untuk mengelola semua aspek bisnis Anda. 
+                    Pantau penjualan, kelola pengguna, dan analisis data dalam satu tempat.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="register.html" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition duration-300 transform hover:scale-105 hover:shadow-xl">
+                        Mulai Gratis
+                    </a>
+                    <a href="#features" class="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-600 hover:text-white transition duration-300 transform hover:scale-105">
+                        Pelajari Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Image/Animation -->
+            <div class="mt-16 animate-fade-in-up">
+                <div class="relative max-w-4xl mx-auto">
+                    <div class="bg-white rounded-2xl shadow-2xl p-8 transform hover:scale-105 transition duration-500 animate-float">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl p-6 text-center">
+                                <div class="bg-blue-600 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-chart-line text-white"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-800">Analytics</h3>
+                                <p class="text-sm text-gray-600 mt-2">Real-time data insights</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-purple-100 to-purple-200 rounded-xl p-6 text-center">
+                                <div class="bg-purple-600 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-users text-white"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-800">User Management</h3>
+                                <p class="text-sm text-gray-600 mt-2">Easy user control</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-green-100 to-green-200 rounded-xl p-6 text-center">
+                                <div class="bg-green-600 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-cog text-white"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-800">Automation</h3>
+                                <p class="text-sm text-gray-600 mt-2">Smart workflows</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="py-16 px-6 bg-white/50">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Fitur Unggulan</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Semua yang Anda butuhkan untuk mengelola bisnis modern dalam satu platform
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="bg-blue-100 rounded-full h-16 w-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-tachometer-alt text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Dashboard Real-time</h3>
+                    <p class="text-gray-600">
+                        Pantau semua metrik bisnis Anda dalam waktu nyata dengan visualisasi data yang mudah dipahami.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="bg-purple-100 rounded-full h-16 w-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Keamanan Tinggi</h3>
+                    <p class="text-gray-600">
+                        Sistem keamanan berlapis dengan enkripsi data dan autentikasi multi-factor untuk melindungi bisnis Anda.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="bg-green-100 rounded-full h-16 w-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Responsive Design</h3>
+                    <p class="text-gray-600">
+                        Akses dashboard dari perangkat apapun. Desain responsif yang optimal untuk desktop dan mobile.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="bg-red-100 rounded-full h-16 w-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-bar text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Analytics Mendalam</h3>
+                    <p class="text-gray-600">
+                        Laporan dan analisis mendalam untuk membantu Anda membuat keputusan bisnis yang tepat.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="bg-yellow-100 rounded-full h-16 w-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-plug text-2xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Integrasi Mudah</h3>
+                    <p class="text-gray-600">
+                        Integrasi dengan berbagai tools dan platform yang sudah Anda gunakan sehari-hari.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="bg-indigo-100 rounded-full h-16 w-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-headset text-2xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Support 24/7</h3>
+                    <p class="text-gray-600">
+                        Tim support yang siap membantu Anda 24/7 dengan response time yang cepat dan profesional.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Paket Harga</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Pilih paket yang sesuai dengan kebutuhan bisnis Anda
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Basic</h3>
+                        <div class="text-4xl font-bold text-blue-600 mb-4">
+                            Gratis
+                        </div>
+                        <p class="text-gray-600 mb-6">Untuk bisnis kecil yang baru memulai</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Dashboard dasar</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Hingga 100 pengguna</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Email support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-times text-red-500 mr-3"></i>
+                            <span>Analytics mendalam</span>
+                        </li>
+                    </ul>
+                    <a href="register.html" class="block w-full text-center bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition duration-300">
+                        Mulai Gratis
+                    </a>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl shadow-lg p-8 text-white relative transform scale-105 hover:scale-110 transition duration-300">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-yellow-400 text-gray-800 px-4 py-1 rounded-full text-sm font-semibold">Populer</span>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-2">Pro</h3>
+                        <div class="text-4xl font-bold mb-4">
+                            Rp299k<span class="text-lg">/bulan</span>
+                        </div>
+                        <p class="text-blue-100 mb-6">Untuk bisnis yang sedang berkembang</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-300 mr-3"></i>
+                            <span>Semua fitur Basic</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-300 mr-3"></i>
+                            <span>Hingga 1000 pengguna</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-300 mr-3"></i>
+                            <span>Analytics mendalam</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-300 mr-3"></i>
+                            <span>Priority support</span>
+                        </li>
+                    </ul>
+                    <a href="register.html" class="block w-full text-center bg-white text-blue-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                        Mulai Sekarang
+                    </a>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition duration-300">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Enterprise</h3>
+                        <div class="text-4xl font-bold text-purple-600 mb-4">
+                            Custom
+                        </div>
+                        <p class="text-gray-600 mb-6">Untuk perusahaan besar</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Semua fitur Pro</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Unlimited pengguna</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Custom integrations</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Dedicated support</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition duration-300">
+                        Hubungi Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-6 bg-gray-900 text-white">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-4">Siap Memulai?</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Bergabunglah dengan ribuan bisnis yang sudah mempercayai AdminPanel untuk mengelola operasional mereka.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <a href="register.html" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition duration-300 transform hover:scale-105">
+                    Daftar Sekarang
+                </a>
+                <a href="login.html" class="border-2 border-white text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white hover:text-gray-900 transition duration-300">
+                    Sudah Punya Akun?
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+                <div class="text-center">
+                    <div class="bg-blue-600 rounded-full h-16 w-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Email</h3>
+                    <p class="text-gray-300">support@adminpanel.id</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-600 rounded-full h-16 w-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Telepon</h3>
+                    <p class="text-gray-300">+62 21 1234 5678</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-600 rounded-full h-16 w-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+                    <p class="text-gray-300">+62 812 3456 7890</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg h-10 w-10 flex items-center justify-center">
+                        <span class="text-xl font-bold">A</span>
+                    </div>
+                    <h2 class="text-xl font-bold">AdminPanel</h2>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-300 hover:text-white transition duration-300">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white transition duration-300">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white transition duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white transition duration-300">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 AdminPanel. Semua hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white', 'shadow-lg');
+                navbar.classList.remove('bg-white/80');
+            } else {
+                navbar.classList.add('bg-white/80');
+                navbar.classList.remove('bg-white', 'shadow-lg');
+            }
+        });
+    </script>
+    <script src="../assets/script.js"></script>
+</body>
+</html>
